@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tran Thu Trang — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1a1d2e;
+    --panel:#212540;
+    --panel-alt:#282c4d;
+    --text:#e9e7f5;
+    --text-dim:#9a9fc4;
+    --border:#383d63;
+    --pink:#ff6f91;
+    --teal:#5eead4;
+    --yellow:#ffd166;
+    --mono:'JetBrains Mono', monospace;
+    --sans:'Be Vietnam Pro', sans-serif;
+  }
+ 
+  *{box-sizing:border-box; margin:0; padding:0;}
+ 
+  html{scroll-behavior:smooth;}
+ 
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.7;
+    font-weight:300;
+  }
+ 
+  a{color:var(--teal); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:2px solid var(--yellow);
+    outline-offset:2px;
+  }
+ 
+  img{max-width:100%; display:block;}
+ 
+  /* ---------- Top bar: giả lập thanh tab trình soạn thảo mã ---------- */
+  .editor-tabs{
+    display:flex;
+    align-items:center;
+    gap:2px;
+    background:var(--panel);
+    border-bottom:1px solid var(--border);
+    padding:0 16px;
+    overflow-x:auto;
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+  .editor-tabs .dots{display:flex; gap:6px; padding-right:16px; border-right:1px solid var(--border); margin-right:8px;}
+  .editor-tabs .dots span{width:10px; height:10px; border-radius:50%; display:inline-block;}
+  .editor-tabs .dots span:nth-child(1){background:#ff5f57;}
+  .editor-tabs .dots span:nth-child(2){background:#febc2e;}
+  .editor-tabs .dots span:nth-child(3){background:#28c840;}
+  .editor-tabs nav{display:flex;}
+  .editor-tabs a{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--text-dim);
+    padding:12px 16px;
+    border-right:1px solid var(--border);
+    white-space:nowrap;
+  }
+  .editor-tabs a:hover{color:var(--text); text-decoration:none; background:var(--panel-alt);}
+  .editor-tabs a.active{color:var(--pink); border-bottom:2px solid var(--pink);}
+ 
+  section{
+    max-width:920px;
+    margin:0 auto;
+    padding:72px 24px;
+    border-bottom:1px dashed var(--border);
+  }
+ 
+  /* Nhãn kiểu comment trong code, gắn số dòng thật (đếm theo section) */
+  .section-label{
+    counter-increment:section-counter;
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--text-dim);
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-label::before{
+    content:"L" counter(section-counter, decimal-leading-zero) ":";
+    color:var(--pink);
+    font-weight:700;
+  }
+  .section-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--border);
+  }
+  body{counter-reset:section-counter;}
+ 
+  h1,h2,h3,h4,h5,h6{
+    font-family:var(--mono);
+    font-weight:700;
+    line-height:1.25;
+  }
+  h1{font-size:clamp(2.1rem, 5vw, 3.4rem); font-weight:800;}
+  h2{font-size:1.9rem; color:var(--teal); margin-bottom:20px;}
+  h3{font-size:1.3rem; color:var(--yellow); margin:18px 0 8px;}
+  h4{font-size:1.05rem; color:var(--text); margin:12px 0 6px;}
+  h5{font-size:0.95rem; color:var(--text-dim); font-weight:500;}
+  h6{font-size:0.8rem; color:var(--text-dim); font-weight:400; text-transform:uppercase; letter-spacing:0.08em;}
+ 
+  p{margin-bottom:14px; color:var(--text); max-width:70ch;}
+  small{color:var(--text-dim); font-family:var(--mono);}
+ 
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:56px;
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:40px;
+    align-items:center;
+    border-bottom:1px dashed var(--border);
+  }
+  .hero .kw{color:var(--pink);}
+  .hero .str{color:var(--teal);}
+  .hero-avatar-wrap{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    text-align:center;
+  }
+  .hero-avatar-wrap img{
+    border-radius:10px;
+    border:1px solid var(--border);
+    width:100%;
+    aspect-ratio:1/1;
+    object-fit:cover;
+  }
+  .badge-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; justify-content:center;}
+  .badge{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    background:var(--panel-alt);
+    border:1px solid var(--border);
+    color:var(--teal);
+    padding:4px 10px;
+    border-radius:20px;
+  }
+ 
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;}
+  }
+ 
+  /* ---------- Thông tin cá nhân ---------- */
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:16px;
+    margin-top:8px;
+  }
+  .info-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:16px 18px;
+  }
+  .info-card h6{margin-bottom:6px;}
+  @media (max-width:600px){ .info-grid{grid-template-columns:1fr;} }
+ 
+  /* ---------- Danh sách kỹ năng / sở thích ---------- */
+  .two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    margin-top:10px;
+  }
+  @media (max-width:700px){ .two-col{grid-template-columns:1fr;} }
+ 
+  ul.skills, ol.hobbies{
+    list-style:none;
+  }
+  ul.skills li{
+    margin-bottom:14px;
+  }
+  .skill-name{
+    display:flex;
+    justify-content:space-between;
+    font-family:var(--mono);
+    font-size:0.85rem;
+    margin-bottom:5px;
+  }
+  .skill-bar{
+    height:8px;
+    background:var(--panel-alt);
+    border-radius:4px;
+    overflow:hidden;
+    border:1px solid var(--border);
+  }
+  .skill-bar span{
+    display:block;
+    height:100%;
+    background:linear-gradient(90deg, var(--pink), var(--teal));
+  }
+ 
+  ol.hobbies{
+    counter-reset:hobby;
+  }
+  ol.hobbies li{
+    counter-increment:hobby;
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    margin-bottom:14px;
+    padding:12px 14px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+  }
+  ol.hobbies li::before{
+    content:counter(hobby, decimal-leading-zero);
+    font-family:var(--mono);
+    color:var(--pink);
+    font-weight:700;
+    flex-shrink:0;
+  }
+ 
+  /* ---------- Canvas: biểu đồ kỹ năng ---------- */
+  .canvas-wrap{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:20px;
+    margin-top:24px;
+    text-align:center;
+  }
+  canvas{max-width:100%; background:var(--panel-alt); border-radius:8px;}
+ 
+  /* ---------- Media (ảnh / video / audio) ---------- */
+  .media-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:14px;
+    margin:16px 0 32px;
+  }
+  .media-grid figure{margin:0;}
+  .media-grid img{
+    border-radius:10px;
+    border:1px solid var(--border);
+    aspect-ratio:4/3;
+    object-fit:cover;
+  }
+  .media-grid figcaption{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:var(--text-dim);
+    margin-top:6px;
+    text-align:center;
+  }
+  @media (max-width:600px){ .media-grid{grid-template-columns:1fr 1fr;} }
+ 
+  video, audio{width:100%; border-radius:10px; border:1px solid var(--border);}
+  .av-block{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+    margin-bottom:20px;
+  }
+ 
+  /* ---------- Bảng thời khóa biểu ---------- */
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.88rem;
+    margin-top:10px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  caption{
+    caption-side:top;
+    text-align:left;
+    font-family:var(--mono);
+    color:var(--text-dim);
+    margin-bottom:8px;
+    font-size:0.8rem;
+  }
+  th, td{
+    border:1px solid var(--border);
+    padding:10px 8px;
+    text-align:center;
+  }
+  thead th{
+    background:var(--panel-alt);
+    color:var(--pink);
+    font-family:var(--mono);
+    font-size:0.78rem;
+  }
+  tbody th{
+    background:var(--panel-alt);
+    color:var(--teal);
+    font-family:var(--mono);
+    font-size:0.78rem;
+    font-weight:500;
+  }
+  td.filled{color:var(--yellow);}
+  .table-scroll{overflow-x:auto;}
+ 
+  /* ---------- Biểu mẫu liên hệ ---------- */
+  form{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:26px;
+    margin-top:10px;
+    display:grid;
+    gap:16px;
+  }
+  .field{display:flex; flex-direction:column; gap:6px;}
+  label{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    color:var(--text-dim);
+  }
+  label .req{color:var(--pink);}
+  input, textarea, select{
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px 12px;
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:0.95rem;
+  }
+  input:focus, textarea:focus, select:focus{border-color:var(--teal);}
+  textarea{resize:vertical; min-height:110px;}
+  .radio-row{display:flex; gap:20px; flex-wrap:wrap;}
+  .radio-row label{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:0.92rem;
+  }
+  .radio-row input{width:auto;}
+  button{
+    justify-self:start;
+    background:var(--pink);
+    color:#1a1d2e;
+    border:none;
+    padding:12px 26px;
+    border-radius:8px;
+    font-family:var(--mono);
+    font-weight:700;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  button:hover{background:var(--yellow); transform:translateY(-2px);}
+  #form-status{font-family:var(--mono); font-size:0.85rem; color:var(--teal); min-height:1.2em;}
+ 
+  footer{
+    text-align:center;
+    padding:36px 24px 60px;
+    color:var(--text-dim);
+    font-family:var(--mono);
+    font-size:0.8rem;
+  }
+  footer a{margin:0 6px;}
+ 
+  .prose-note{
+    background:var(--panel-alt);
+    border-left:3px solid var(--yellow);
+    padding:10px 14px;
+    border-radius:0 8px 8px 0;
+    margin:14px 0;
+    font-size:0.92rem;
+  }
+</style>
+</head>
+<body>
+ 
+<!-- Thanh tab kiểu trình soạn thảo mã, đóng vai trò điều hướng -->
+<div class="editor-tabs">
+  <div class="dots"><span></span><span></span><span></span></div>
+  <nav>
+    <a href="#gioi-thieu" class="active">gioi-thieu.md</a>
+    <a href="#thong-tin">thong-tin.json</a>
+    <a href="#ky-nang">ky-nang.js</a>
+    <a href="#da-phuong-tien">media.html</a>
+    <a href="#thoi-khoa-bieu">lich-hoc.csv</a>
+    <a href="#lien-he">lien-he.form</a>
+  </nav>
+</div>
+ 
+<!-- ================= HERO / GIỚI THIỆU ================= -->
+<section id="gioi-thieu" class="hero">
+  <div>
+    <p class="section-label">gioi-thieu.md</p>
+    <h6>Sinh viên ngành Công nghệ thông tin ứng dụng</h6>
+    <h1><span class="kw">const</span> sinhVien = <span class="str">"Trần Thu Trang"</span>;</h1>
+    <p>
+      Xin chào 👋, mình là <strong>Trang</strong> — hiện đang là sinh viên năm 2 chuyên ngành
+      <b>Công nghệ thông tin ứng dụng</b> tại <i>Học viện Công nghệ Bưu chính Viễn thông (PTIT)</i>.
+      Mình thích biến những ý tưởng nhỏ thành sản phẩm chạy được, và luôn tò mò về cách
+      mọi thứ vận hành phía sau giao diện.
+    </p>
+    <p>
+      Ngoài giờ học, mình dành thời gian cho <u>lập trình web</u>, đọc sách công nghệ
+      và rèn luyện thể thao. <small>(Trang này được xây dựng như một bài tập môn học.)</small>
+    </p>
+    <div class="badge-row">
+      <span class="badge">📍 Thái Bình, Việt Nam</span>
+      <span class="badge">🎓 D25 - PTIT</span>
+      <span class="badge">💻 Front-end &amp; Back-end</span>
+    </div>
+  </div>
+  <div class="hero-avatar-wrap">
+    <img src="c:\Users\Admin\Downloads\1a43013f-429e-4913-b92a-6f2ed6ea89bf.jpg" alt="Ảnh chân dung của Trần Thu Trang">    
+    <div class="badge-row">
+      <span class="badge">HTML</span>
+      <span class="badge">CSS</span>
+      <span class="badge">JavaScript</span>
+    </div>
+  </div>
+</section>
+ 
+<!-- ================= THÔNG TIN CÁ NHÂN ================= -->
+<section id="thong-tin">
+  <p class="section-label">thong-tin.json</p>
+  <h2>Thông tin cá nhân</h2>
+  <div class="info-grid">
+    <div class="info-card">
+      <h6>Họ và tên</h6>
+      <p style="margin-bottom:0"><strong>Trần Thu Trang</strong></p>
+    </div>
+    <div class="info-card">
+      <h6>Ngày sinh</h6>
+      <p style="margin-bottom:0">20 / 07 / 2007</p>
+    </div>
+    <div class="info-card">
+      <h6>Lớp / Khoá</h6>
+      <p style="margin-bottom:0">D25CQCC03-B — D25</p>
+    </div>
+    <div class="info-card">
+      <h6>Email</h6>
+      <p style="margin-bottom:0"><a href="mailto:TrangTT.B25CC231@stu.ptit.edu.vn">TrangTT.B25CC231@stu.ptit.edu.vn</a></p>
+    </div>
+    <div class="info-card">
+      <h6>Điện thoại</h6>
+      <p style="margin-bottom:0">0346 186 959</p>
+    </div>
+    <div class="info-card">
+      <h6>Nơi ở hiện tại</h6>
+      <p style="margin-bottom:0">Thái Bình, Việt Nam</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- ================= SỞ THÍCH & KỸ NĂNG ================= -->
+<section id="ky-nang">
+  <p class="section-label">ky-nang.js</p>
+  <h2>Sở thích &amp; Kỹ năng</h2>
+  <div class="two-col">
+    <div>
+      <h3>Kỹ năng chuyên môn</h3>
+      <ul class="skills">
+        <li>
+          <div class="skill-name"><span>HTML / CSS</span><span>90%</span></div>
+          <div class="skill-bar"><span style="width:90%"></span></div>
+        </li>
+        <li>
+          <div class="skill-name"><span>JavaScript</span><span>75%</span></div>
+          <div class="skill-bar"><span style="width:75%"></span></div>
+        </li>
+        <li>
+          <div class="skill-name"><span>Python</span><span>65%</span></div>
+          <div class="skill-bar"><span style="width:65%"></span></div>
+        </li>
+        <li>
+          <div class="skill-name"><span>Git &amp; GitHub</span><span>70%</span></div>
+          <div class="skill-bar"><span style="width:70%"></span></div>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h3>Sở thích cá nhân</h3>
+      <ol class="hobbies">
+        <li>Đọc sách vũ trụ và tiểu thuyết Little Women.</li>
+        <li>Chơi bóng chuyền vào cuối tuần cùng bạn bè.</li>
+        <li>Nghe nhạc remix khi lập trình để tập trung hơn.</li>
+        <li>Đạp xe buổi sáng, khoảng 3–5km mỗi ngày.</li>
+      </ol>
+    </div>
+  </div>
+ 
+  <div class="canvas-wrap">
+    <h4>Biểu đồ minh hoạ mức độ kỹ năng</h4>
+    <canvas id="skillChart" width="640" height="260"></canvas>
+    <p><small>Biểu đồ được vẽ trực tiếp bằng thẻ &lt;canvas&gt; và JavaScript.</small></p>
+  </div>
+</section>
+ 
+<!-- ================= ĐA PHƯƠNG TIỆN ================= -->
+<section id="da-phuong-tien">
+  <p class="section-label">media.html</p>
+  <h2>Hình ảnh, video &amp; audio</h2>
+ 
+  <h3>Một vài khoảnh khắc</h3>
+  <div class="media-grid">
+    <figure>
+      <img src="https://kenhtinhoc.vn/wp-content/uploads/2021/08/ban-lam-viec-cua-lap-trinh-vien.jpg" alt="Góc làm việc với máy tính và code">
+      <figcaption>Góc học tập &amp; lập trình</figcaption>
+    </figure>
+    <figure>
+      <img src="https://images.pexels.com/photos/207662/pexels-photo-207662.jpeg?auto=compress&w=1260&h=750&dpr=1" alt="Kệ sách yêu thích">
+      <figcaption>Kệ sách yêu thích</figcaption>
+    </figure>
+    <figure>
+      <img src="https://thanhnien.mediacdn.vn/Uploaded/thuyhang/2022_02_19/dsc00010-8995.jpg" alt="Đạp xe buổi sáng">
+      <figcaption>Đạp xe buổi sáng</figcaption>
+    </figure>
+  </div>
+ 
+  <h3>Video giới thiệu ngắn</h3>
+  <div class="av-block">
+    <video controls poster="c:\Users\Admin\Downloads\8de71f8f-da9b-46ee-9175-2b8530ae478d.jpg">
+      <source src="c:\Users\Admin\Downloads\ba09e454-7a12-4495-ae7b-b680b21d3f67.mp4" type="video/mp4">
+    </video>
+  </div>
+ 
+  <h3>Đoạn âm thanh yêu thích</h3>
+  <div class="av-block">
+    <audio controls>
+      <source src="c:\Users\Admin\Downloads\Only You.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+ 
+  <h3>Liên kết mạng xã hội &amp; hồ sơ</h3>
+  <p>
+    Bạn có thể tìm thấy mình trên
+    <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>,
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    và tại địa chỉ email
+    <a href="mailto:TrangTT.B25CC231@stu.ptit.edu.vn">TrangTT.B25CC231@stu.ptit.edu.vn</a>.
+  </p>
+</section>
+ 
+<!-- ================= THỜI KHÓA BIỂU ================= -->
+<section id="thoi-khoa-bieu">
+  <p class="section-label">lich-hoc.csv</p>
+  <h2>Thời khoá biểu học kỳ</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>Thời khoá biểu học kỳ 1 — Năm học 2026-2027</caption>
+      <thead>
+        <tr>
+          <th scope="col">Ca học</th>
+          <th scope="col">Thứ 2</th>
+          <th scope="col">Thứ 3</th>
+          <th scope="col">Thứ 4</th>
+          <th scope="col">Thứ 5</th>
+          <th scope="col">Thứ 6</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Sáng<br><small>7h-12h</small></th>
+          <td class="filled">Triết học Mác - Lênin</td>
+          <td class="filled">Tiếng Anh Course 2</td>
+          <td>—</td>
+          <td class="filled">Lập trình hướng đối tượng</td>
+          <td class="filled">Kỹ năng đổi mới sáng tạo</td>
+        </tr>
+        <tr>
+          <th scope="row">Chiều<br><small>13h-17h</small></th>
+          <td class="filled">Toán rời rạc 1</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="filled">Lập trình Web</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <th scope="row">Tối<br><small>18h-20h</small></th>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td class="filled">Tự học</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+ 
+<!-- ================= FORM LIÊN HỆ ================= -->
+<section id="lien-he">
+  <p class="section-label">lien-he.form</p>
+  <h2>Liên hệ với mình</h2>
+  <p>Có câu hỏi hoặc muốn kết nối? Điền vào biểu mẫu bên dưới, mình sẽ phản hồi sớm nhất có thể.</p>
+ 
+  <form id="contactForm">
+    <div class="field">
+      <label for="hoten">Họ và tên <span class="req">*</span></label>
+      <input type="text" id="hoten" name="hoten" placeholder="Nguyễn Văn A" required>
+    </div>
+ 
+    <div class="field">
+      <label for="email">Email <span class="req">*</span></label>
+      <input type="email" id="email" name="email" placeholder="ban@example.com" required>
+    </div>
+ 
+    <div class="field">
+      <label for="chude">Chủ đề</label>
+      <select id="chude" name="chude">
+        <option value="hoc-tap">Trao đổi học tập</option>
+        <option value="du-an">Hợp tác dự án</option>
+        <option value="viec-lam">Cơ hội việc làm</option>
+        <option value="khac">Khác</option>
+      </select>
+    </div>
+ 
+    <div class="field">
+      <label>Hình thức phản hồi mong muốn</label>
+      <div class="radio-row">
+        <label><input type="radio" name="phanhoi" value="email" checked> Qua email</label>
+        <label><input type="radio" name="phanhoi" value="dienthoai"> Qua điện thoại</label>
+        <label><input type="radio" name="phanhoi" value="khong-can"> Không cần phản hồi</label>
+      </div>
+    </div>
+ 
+    <div class="field">
+      <label for="noidung">Nội dung <span class="req">*</span></label>
+      <textarea id="noidung" name="noidung" placeholder="Viết nội dung bạn muốn trao đổi ở đây..." required></textarea>
+    </div>
+ 
+    <button type="submit">Gửi liên hệ</button>
+    <p id="form-status" aria-live="polite"></p>
+  </form>
+</section>
+ 
+<footer>
+  <p>&copy; 2026 Trần Thu Trang — Bài tập môn học, PTIT.</p>
+  <p>
+    <a href="#gioi-thieu">Giới thiệu</a> ·
+    <a href="#ky-nang">Kỹ năng</a> ·
+    <a href="#lien-he">Liên hệ</a>
+  </p>
+</footer>
+ 
+<script>
+  // Vẽ biểu đồ cột kỹ năng bằng canvas
+  (function drawSkillChart(){
+    const canvas = document.getElementById('skillChart');
+    const ctx = canvas.getContext('2d');
+    const data = [
+      {label:'HTML/CSS', value:90, color:'#ff6f91'},
+      {label:'JavaScript', value:75, color:'#5eead4'},
+      {label:'Python', value:65, color:'#ffd166'},
+      {label:'Git', value:70, color:'#9a9fc4'}
+    ];
+    const w = canvas.width, h = canvas.height;
+    const padding = 40;
+    const barWidth = (w - padding*2) / data.length - 20;
+ 
+    ctx.clearRect(0,0,w,h);
+ 
+    data.forEach((d, i) => {
+      const x = padding + i * ((w - padding*2)/data.length) + 10;
+      const barHeight = (d.value/100) * (h - padding*2);
+      const y = h - padding - barHeight;
+ 
+      ctx.fillStyle = d.color;
+      ctx.fillRect(x, y, barWidth, barHeight);
+ 
+      ctx.fillStyle = '#e9e7f5';
+      ctx.font = '12px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(d.value + '%', x + barWidth/2, y - 8);
+      ctx.fillText(d.label, x + barWidth/2, h - padding + 18);
+    });
+ 
+    // Trục đáy
+    ctx.strokeStyle = '#383d63';
+    ctx.beginPath();
+    ctx.moveTo(padding, h - padding);
+    ctx.lineTo(w - padding + 10, h - padding);
+    ctx.stroke();
+  })();
+ 
+  // Xử lý gửi form (demo, không có backend thật)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const status = document.getElementById('form-status');
+    status.textContent = 'Cảm ơn bạn! Nội dung đã được ghi nhận (demo — chưa kết nối máy chủ).';
+    this.reset();
+  });
+ 
+  // Đánh dấu tab đang active theo phần đang xem
+  const sections = document.querySelectorAll('section[id]');
+  const tabLinks = document.querySelectorAll('.editor-tabs nav a');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        tabLinks.forEach(a => a.classList.remove('active'));
+        const active = document.querySelector('.editor-tabs nav a[href="#' + entry.target.id + '"]');
+        if(active) active.classList.add('active');
+      }
+    });
+  }, {rootMargin: '-40% 0px -50% 0px'});
+  sections.forEach(s => observer.observe(s));
+</script>
+ 
+</body>
+</html>
